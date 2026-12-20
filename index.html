@@ -210,7 +210,7 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 .reel.l{--ry:28deg;--tz:-60px}.reel.r{--ry:-28deg;--tz:-60px}.reel.c{--tz:40px}
 .reel:hover{--ry:0deg;--tz:80px}
 @media(max-width:980px){.reels{flex-direction:column}.reel.l,.reel.r{--ry:0deg;--tz:0px}}
-#mesa{position:relative;min-height:860px;overflow:hidden;border-top:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;padding:100px 0 60px}
+#mesa{position:relative;min-height:760px;overflow:hidden;border-top:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;padding:100px 0 60px}
 #mesa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(7px) saturate(.4) brightness(.5);transform:scale(1.08)}
 #mesa .spot{position:absolute;left:50%;top:58%;width:min(760px,120vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,90,.38) 0%,rgba(255,140,30,.12) 40%,transparent 68%);pointer-events:none}
 #mesa .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,2,2,.85) 0%,rgba(13,2,2,.25) 45%,rgba(13,2,2,.6) 100%)}
@@ -245,9 +245,8 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <div class="shade" aria-hidden="true"></div>
 <div class="spot" aria-hidden="true"></div>
 <h2 class="sec-t cal gold" data-split>La mesa está servida</h2>
-<p class="hint">Arrastra para girar los platos</p>
+<p class="hint">Desliza para ver los platos</p>
 <div class="ring" id="ring"><div class="spin" id="spin"></div></div>
-<div class="rnav"><button type="button" id="rp" aria-label="Plato anterior">‹</button><button type="button" id="rn" aria-label="Plato siguiente">›</button></div>
 </section>
 
 <style>
@@ -573,11 +572,14 @@ const RING=[['Cazuela marinera','$10','cazuela'],['Arroz marinero','$10','marine
   el.style.opacity=(.25+.75*Math.pow(k,4)).toFixed(3);el.style.filter=`blur(${((1-Math.pow(k,6))*5).toFixed(1)}px) saturate(${(.5+.5*k).toFixed(2)})`;
   el.style.zIndex=Math.round(z*100)+100;el.classList.toggle('front',z>.97)})};
  const ring=$('#ring');
- ring.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;ring.setPointerCapture(e.pointerId)});
+ let sx=0,a0=0;
+ ring.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=sx=e.clientX;a0=Math.round(ang/step)*step;try{ring.setPointerCapture(e.pointerId)}catch(_){}});
  ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);ang+=dx*.3});
- ring.addEventListener('pointerup',()=>{drag=false;target=Math.round(ang/step)*step;idle=performance.now()});
+ const release=e=>{if(!drag)return;drag=false;const dx=(e&&e.clientX!=null?e.clientX:lx)-sx;let t=Math.round(ang/step)*step;
+  if(Math.abs(dx)>25&&t===a0)t+=dx>0?step:-step; // un deslizamiento corto también cambia de plato
+  target=t;idle=performance.now()};
+ ring.addEventListener('pointerup',release);ring.addEventListener('pointercancel',release);ring.addEventListener('lostpointercapture',release);
  const go=k=>{target=Math.round(ang/step)*step+k*step;idle=performance.now()};
- $('#rp').onclick=()=>go(1);$('#rn').onclick=()=>go(-1);
  const vis=(()=>{let on=false;new IntersectionObserver(es=>{on=es[0].isIntersecting}).observe(ring);return()=>on})();
  let last=performance.now();
  const tick=t=>{requestAnimationFrame(tick);if(!vis())return;
