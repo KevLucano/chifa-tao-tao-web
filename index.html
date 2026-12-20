@@ -99,6 +99,18 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 .quick b{color:var(--gold);font-family:Anton,sans-serif;font-size:22px;font-weight:400;margin-right:4px}
 .stage{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;perspective:1000px}
 .tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.rule{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:var(--gold);max-width:420px}
+.rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,63,.8),transparent)}
+.mini{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--gold);font-weight:700;font-size:16px;letter-spacing:1px;text-decoration:none;border-bottom:1px solid rgba(255,210,63,.5);padding:4px 2px}
+.mini:hover{border-bottom-color:var(--gold)}
+.mini span{transition:transform .25s}.mini:hover span{transform:translateX(5px)}
+.stage .tilt{width:100%;display:flex;justify-content:center}
+.slides{position:relative;width:min(108%,680px);flex:none;aspect-ratio:4/3;transform-style:preserve-3d}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 45px 40px rgba(0,0,0,.6));transform:translateX(-30%) rotate(-18deg) scale(.7);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,1,.3,1)}
+.slides img.on{opacity:1;transform:none}
+.slides img.out{opacity:0;transform:translateX(30%) rotate(16deg) scale(.85)}
+.dname{position:absolute;left:0;right:0;bottom:2%;margin:0;text-align:center;font-family:'Ma Shan Zheng',cursive;font-size:clamp(30px,3.4vw,44px);color:var(--gold);text-shadow:0 3px 14px rgba(0,0,0,.6);transition:opacity .4s}
+.dname.fade{opacity:0}
 .stage .plate{width:min(116%,700px);filter:drop-shadow(0 45px 40px rgba(0,0,0,.6));animation:floaty 4.5s ease-in-out infinite}
 .steam{position:absolute;top:12%;width:40px;height:120px;border-radius:50%;background:rgba(255,255,255,.4);filter:blur(14px);animation:steam 3s ease-out infinite}
 .star{position:absolute;left:2%;top:6%;width:160px;height:160px;background:var(--gold);color:#b5000f;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateZ(80px) rotate(-10deg);clip-path:polygon(50% 0,61% 12%,75% 6%,79% 21%,94% 25%,88% 39%,100% 50%,88% 61%,94% 75%,79% 79%,75% 94%,61% 88%,50% 100%,39% 88%,25% 94%,21% 79%,6% 75%,12% 61%,0 50%,12% 39%,6% 25%,21% 21%,25% 6%,39% 12%)}
@@ -107,7 +119,7 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 .scrollhint i{width:24px;height:38px;border:2px solid var(--soft);border-radius:14px;position:relative}
 .scrollhint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(12px);opacity:0}}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:30px}.hero p.sub{margin-inline:auto}.ctas,.quick{justify-content:center}.stage{min-height:340px}.star{width:120px;height:120px}.star strong{font-size:36px}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:30px}.hero p.sub{margin-inline:auto}.rule{margin-inline:auto}.ctas,.quick{justify-content:center}.stage{min-height:340px}.star{width:120px;height:120px}.star strong{font-size:36px}}
 </style>
 <header id="inicio">
 <video class="hbg" src="vid/hero.mp4" poster="vid/hero.jpg" muted loop playsinline autoplay aria-hidden="true"></video>
@@ -118,16 +130,16 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <div>
 <span class="eyebrow">★ Bienvenidos · San Gabriel ★</span>
 <h1 class="cal gold" data-split id="htitle">Chifa<br>Tao Tao</h1>
-<p class="sub" data-r>El sabor de oriente que San Gabriel ya conoce: planchas, mixtos y camarones <b>recién salidos del wok</b>, todos los días.</p>
-<div class="ctas" data-r><a class="btn b-gold" href="#carta">Ver la carta</a><a class="btn b-line" href="#nosotros">Conócenos</a></div>
-<div class="quick" data-r><span><b>$4.50</b>mixtos</span><span><b>$6.50</b>camarones</span><span><b>$15</b>plancha de mariscos</span></div>
+<div class="rule" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+<p class="sub" data-r>Somos el chifa de San Gabriel donde cada plato sale del wok <b>al momento y a fuego alto</b>: chaulafán graneado, tallarines salteados, planchas que llegan chisporroteando y mariscos para compartir.</p>
+<div class="ctas" data-r><a class="mini" href="#carta">Ver la carta <span aria-hidden="true">→</span></a></div>
 </div>
 <div class="stage" id="stage">
 <div class="tilt" id="tilt">
 <span class="steam" style="left:40%" aria-hidden="true"></span><span class="steam" style="left:55%;animation-delay:1.3s" aria-hidden="true"></span>
-<img class="plate" src="img/plancha.webp" alt="Plancha de mariscos humeante sobre tabla de madera">
-<div class="star"><small>¡NUEVA!</small><strong>$15</strong><small>PLANCHA</small></div>
+<div class="slides" id="slides"></div>
 </div>
+<p class="dname" id="dname" aria-live="polite"></p>
 </div>
 </div>
 <div class="scrollhint" aria-hidden="true"><i></i>DESLIZA</div>
@@ -502,6 +514,15 @@ const V=f=>f.replace('img/','img/v/').replace('img/v/v/','img/v/').replace('img/
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 
 try{$('#yr').textContent=new Date().getFullYear()}catch(e){}
+/* ---------- portada: los mejores platos van pasando ---------- */
+{
+ const HERO=[['Plancha de mariscos','img/plancha.webp'],['Cazuela marinera','img/h/cazuela.webp'],['Super 100','img/h/super100.webp'],['Arroz marinero','img/h/marinero.webp'],['Bandeja del Dragón','img/h/bandeja2.webp'],['Tallarín camarón','img/h/tallarin_camaron.webp'],['Agridulce especial','img/h/agridulce.webp'],['Sopa marinera','img/h/sopa_marinera.webp'],['Camarón rebosado','img/h/camaron_rebosado.webp']];
+ const box=$('#slides'),nm=$('#dname');
+ box.innerHTML=HERO.map((d,i)=>`<img src="${d[1]}" alt="${d[0]}" ${i?'loading="lazy"':''}>`).join('');
+ const im=[...box.children];let k=0;im[0].classList.add('on');nm.textContent=HERO[0][0];
+ setInterval(()=>{if(document.hidden)return;const prev=im[k];k=(k+1)%im.length;prev.classList.remove('on');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),1300);
+  im[k].classList.add('on');nm.classList.add('fade');setTimeout(()=>{nm.textContent=HERO[k][0];nm.classList.remove('fade')},400)},3600);
+}
 /* ---------- favoritos ---------- */
 $('#favs').innerHTML=FAVS.map(f=>`<a class="card" data-r href="#carta" data-add="${f[0]}"><img src="${f[3]}" alt="${f[0]}"><span class="pr">${f[2]}</span><h3>${f[0]}</h3><p>${f[1]}</p><span class="go">Agregar al pedido +</span></a>`).join('');
 
