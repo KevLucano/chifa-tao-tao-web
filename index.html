@@ -78,7 +78,7 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <nav>
 <div class="wrap">
 <a class="logo" href="#inicio"><img src="img/dragon.webp" alt=""><span class="cal">Chifa Tao Tao</span></a>
-<div class="links"><a href="#nosotros">Nosotros</a><a href="#envivo">Videos</a><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#visitanos">Visítanos</a></div>
+<div class="links"><a href="#nosotros">Nosotros</a><a href="#envivo">Videos</a><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#reserva">Reservas</a><a href="#visitanos">Visítanos</a></div>
 <a class="btn b-gold" id="navpide" href="#carta">¡Pide ya!<span class="navc" id="navc">0</span></a>
 </div>
 </nav>
@@ -342,7 +342,12 @@ body.cart-on .wa{bottom:96px}
 .empty{color:var(--soft);text-align:center;margin-top:40px}
 .pn footer{padding:16px 20px 20px;border-top:2px solid rgba(255,210,63,.3);display:flex;flex-direction:column;gap:12px}
 .pn .modo{display:flex;gap:8px}
-.pn .modo label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;border:2px solid rgba(255,210,63,.5);cursor:pointer;font-weight:700;font-size:14px}
+.resv{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,210,63,.35)}
+.resv[hidden]{display:none}
+.resv label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--soft)}
+.resv input,#reserva input,#reserva textarea{min-height:44px;border-radius:10px;border:2px solid rgba(255,210,63,.4);background:rgba(0,0,0,.3);color:#fff;font:16px Poppins,sans-serif;padding:8px 10px;color-scheme:dark}
+.resv .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pn .modo label{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 6px;border-radius:999px;border:2px solid rgba(255,210,63,.5);cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap}
 .pn .modo input{accent-color:var(--gold)}
 .pn textarea{width:100%;min-height:56px;border-radius:12px;border:2px solid rgba(255,210,63,.4);background:rgba(0,0,0,.3);color:#fff;font:16px Poppins,sans-serif;padding:10px}
 .pn .tt{display:flex;justify-content:space-between;align-items:baseline}
@@ -393,6 +398,41 @@ body.cart-on .wa{bottom:96px}
 </section>
 
 
+
+
+<style>
+#reserva{background:linear-gradient(180deg,var(--ink),#2b0003);padding:110px 0;border-top:6px solid var(--gold)}
+#reserva .box2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+#reserva h2{font-size:clamp(54px,7vw,92px);line-height:1;margin-bottom:16px}
+#reserva .lead{font-size:18px;color:#f6dcc8;max-width:480px;margin:0 0 18px}
+#reserva ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--soft);font-weight:600}
+#reserva li::before{content:"✦ ";color:var(--gold)}
+#reserva form{display:flex;flex-direction:column;gap:14px;background:rgba(208,0,18,.18);border:3px solid var(--gold);border-radius:26px;padding:26px}
+#reserva label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:var(--soft)}
+#reserva .r3{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:10px}
+#reserva .chk{flex-direction:row;align-items:center;gap:10px;color:#fff}
+#reserva .chk input{min-height:auto;width:22px;height:22px;accent-color:#ffd23f}
+#reserva .pv{margin:0;font-size:14px;color:var(--soft)}
+#reserva .pv b{color:var(--gold)}
+@media(max-width:860px){#reserva .box2{grid-template-columns:minmax(0,1fr)}#reserva .r3{grid-template-columns:1fr 1fr}#reserva .r3 label:first-child{grid-column:1/-1}}
+</style>
+<section id="reserva">
+<div class="wrap box2">
+<div>
+<h2 class="cal gold" data-split>Reserva tu mesa</h2>
+<p class="lead" data-r>¿Vienes esta noche con la familia o los amigos? Aparta tu mesa y, si quieres, deja tu pedido hecho para que esté listo cuando llegues.</p>
+<ul data-r><li>Elige el día, la hora y cuántos son</li><li>Agrega platos desde la carta si quieres comer apenas llegues</li><li>Te confirmamos por WhatsApp</li></ul>
+</div>
+<form id="zf">
+<label>Nombre<input id="znom" autocomplete="name" placeholder="¿A nombre de quién?" required></label>
+<div class="r3"><label>Fecha<input type="date" id="zfec" required></label><label>Hora<input type="time" id="zhor" min="11:00" max="23:00" step="900" value="19:30" required></label><label>Personas<input type="number" id="zper" min="1" max="40" value="4" inputmode="numeric" required></label></div>
+<label>Comentario (opcional)<textarea id="zcom" rows="2" placeholder="Ej.: es un cumpleaños, necesitamos silla para bebé"></textarea></label>
+<label class="chk"><input type="checkbox" id="zped" checked>Incluir mi pedido de la carta</label>
+<p class="pv" id="zpv">Todavía no agregas platos: puedes reservar solo la mesa o <a href="#carta">elegir de la carta</a>.</p>
+<a class="btn b-wa" id="zsend" href="https://wa.me/593990399059">Reservar por WhatsApp</a>
+</form>
+</div>
+</section>
 
 <style>
 #visitanos{padding:110px 0;border-top:6px solid var(--gold);background:linear-gradient(180deg,var(--ink),#2b0003)}
@@ -467,7 +507,13 @@ footer{background:#b5000f;border-top:6px solid var(--ink);padding:50px 0 0;text-
 <header><h3 id="dtl">Tu pedido</h3><button type="button" class="x" data-close aria-label="Cerrar">✕</button></header>
 <div class="lst" id="lst" data-lenis-prevent></div>
 <footer>
-<div class="modo" role="radiogroup" aria-label="Cómo lo quieres"><label><input type="radio" name="modo" id="m1" value="Para llevar" checked>Para llevar</label><label><input type="radio" name="modo" id="m2" value="Para comer en el local">Comer aquí</label></div>
+<div class="modo" role="radiogroup" aria-label="Cómo lo quieres"><label><input type="radio" name="modo" id="m1" value="Para llevar" checked>Para llevar</label><label><input type="radio" name="modo" id="m2" value="Para comer en el local">Aquí</label><label><input type="radio" name="modo" id="m3" value="Reserva">Reservar</label></div>
+<div class="resv" id="dres" hidden>
+<label>Nombre<input id="rnom" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+<div class="r2"><label>Fecha<input type="date" id="rfec"></label><label>Hora<input type="time" id="rhor" min="11:00" max="23:00" step="900"></label></div>
+<label>Personas<input type="number" id="rper" min="1" max="40" value="2" inputmode="numeric"></label>
+<p class="note">Te esperamos con tu pedido listo a la hora que elijas (de 11:00 a 23:00).</p>
+</div>
 <label for="notas" class="note" style="font-size:14px;font-weight:700;color:#fff">Nota general del pedido (opcional)</label>
 <textarea id="notas" placeholder="Ej.: paso a las 19:30, somos 4"></textarea>
 <div class="tt" id="dtar" style="font-size:14px;color:var(--soft)"><span>Tarrinas para llevar ($0.25 c/u)</span><span id="dtarv"></span></div>
@@ -536,7 +582,7 @@ const priceOf=l=>{const r=FIND(l.n),v=l.h?r[3]:r[2];return v&&v[0]==='$'?parseFl
 const qtyOf=n=>cart.filter(l=>l.n===n).reduce((a,l)=>a+l.q,0);
 const keyOf=l=>l.n+(l.h?'|h':'');
 function add(n,h,d=1){let l=cart.find(x=>x.n===n&&!!x.h===!!h);if(!l){if(d<0)return;l={n,h:!!h,q:0};cart.push(l)}l.q+=d;cart=cart.filter(x=>x.q>0);save()}
-function save(){try{localStorage.setItem('taotao-cart',JSON.stringify(cart))}catch(e){}paint()}
+function save(){try{localStorage.setItem('taotao-cart',JSON.stringify(cart))}catch(e){}paint();try{paintZ()}catch(e){}}
 function paint(){
  const n=cart.reduce((a,l)=>a+l.q,0),tar=llevar()?n*TARRINA:0,tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0)+tar,ask=cart.some(l=>priceOf(l)===null);
  $('#dtar').hidden=!tar;$('#dtarv').textContent=`${n} × ${money(TARRINA)} = ${money(tar)}`;
@@ -551,9 +597,11 @@ function paint(){
 }
 function paintMsg(){
  const n=cart.reduce((a,l)=>a+l.q,0),tar=llevar()?n*TARRINA:0,tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0)+tar,ask=cart.some(l=>priceOf(l)===null);
- const modo=(document.querySelector('input[name=modo]:checked')||{}).value||'Para llevar',nt=$('#notas').value.trim();
+ let modo=(document.querySelector('input[name=modo]:checked')||{}).value||'Para llevar';const nt=$('#notas').value.trim();
+ const isR=modo==='Reserva';$('#dres').hidden=!isR;
+ if(isR)modo=resvText($('#rnom').value,$('#rfec').value,$('#rhor').value,$('#rper').value);
  const lines=cart.map(l=>{const p=priceOf(l);return `• ${l.q} × ${l.h?'½ ':''}${l.n}`+(p===null?' (precio a consultar)':` — ${money(p*l.q)}`)+(l.d&&l.d.trim()?`\n   ↳ ${l.d.trim()}`:'')});
- $('#send').href=wa(`Hola Chifa Tao Tao, quiero hacer este pedido:\n${lines.join('\n')}${tar?`\n• Tarrinas para llevar: ${n} × ${money(TARRINA)} — ${money(tar)}`:''}\n\nTotal: ${money(tot)}${ask?' + platos a consultar':''}\n${modo}`+(nt?`\nNota: ${nt}`:''));
+ $('#send').href=wa((isR?`Hola Chifa Tao Tao, quiero hacer una ${modo.replace(/^Reserva/,'reserva')}.\n\nPedido para tener listo cuando lleguemos:\n`:`Hola Chifa Tao Tao, quiero hacer este pedido:\n`)+`${lines.join('\n')}${tar?`\n• Tarrinas para llevar: ${n} × ${money(TARRINA)} — ${money(tar)}`:''}\n\nTotal: ${money(tot)}${ask?' + platos a consultar':''}`+(isR?'':`\n${modo}`)+(nt?`\nNota: ${nt}`:''));
 }
 const dr=$('#drawer');
 const openD=()=>{try{lenis&&lenis.stop()}catch(e){};dr.classList.add('on');dr.setAttribute('aria-hidden','false');dr.querySelector('.x').focus()};
@@ -567,6 +615,24 @@ $('#notas').addEventListener('input',paint);dr.addEventListener('change',paint);
 $('#clr').onclick=()=>{cart=[];save()};
 $('#favs').addEventListener('click',e=>{const c=e.target.closest('[data-add]');if(c){e.preventDefault();add(c.dataset.add,false);const g=c.querySelector('.go');g.textContent='¡Agregado! ✓';setTimeout(()=>g.textContent='Agregar al pedido +',1400)}});
 
+/* ---------- reservas ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function fecha(v){if(!v)return'';const [y,m,d]=v.split('-').map(Number);const dt=new Date(y,m-1,d);return v===today()?'hoy':`${DIAS[dt.getDay()]} ${d}/${pad(m)}`}
+function resvText(nom,f,h,per){return `Reserva de mesa${nom.trim()?` a nombre de ${nom.trim()}`:''}: ${per||2} persona${(+per||2)===1?'':'s'}, ${fecha(f)||'hoy'}${h?` a las ${h}`:''}`}
+{const t=today();['rfec','zfec'].forEach(id=>{const e=document.getElementById(id);if(e){e.min=t;if(!e.value)e.value=t}})}
+['rnom','rfec','rhor','rper'].forEach(id=>document.getElementById(id).addEventListener('input',()=>paintMsg()));
+function paintZ(){
+ const n=cart.reduce((a,l)=>a+l.q,0),inc=$('#zped').checked&&n>0;
+ const sub=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0);
+ $('#zpv').innerHTML=n?`Tu pedido: <b>${n} plato${n===1?'':'s'} · ${money(sub)}</b>${$('#zped').checked?' (se envía con la reserva)':''}`:'Todavía no agregas platos: puedes reservar solo la mesa o <a href="#carta">elegir de la carta</a>.';
+ const lines=inc?'\n\nPedido para tener listo:\n'+cart.map(l=>{const p=priceOf(l);return `• ${l.q} × ${l.h?'½ ':''}${l.n}`+(p===null?' (precio a consultar)':` — ${money(p*l.q)}`)+(l.d&&l.d.trim()?`\n   ↳ ${l.d.trim()}`:'')}).join('\n')+`\nTotal del pedido: ${money(sub)}`:'';
+ const c=$('#zcom').value.trim();
+ $('#zsend').href=wa(`Hola Chifa Tao Tao, quiero hacer una ${resvText($('#znom').value,$('#zfec').value,$('#zhor').value,$('#zper').value).replace(/^Reserva/,'reserva')}.`+(c?`\nComentario: ${c}`:'')+lines);
+}
+$('#zf').addEventListener('input',paintZ);$('#zf').addEventListener('change',paintZ);$('#zf').addEventListener('submit',e=>e.preventDefault());
+$('#zsend').addEventListener('click',e=>{if(!$('#znom').value.trim()){e.preventDefault();$('#znom').focus();$('#znom').setAttribute('aria-invalid','true');$('#znom').placeholder='Escribe tu nombre para reservar'}});
 /* ---------- carta ---------- */
 let cat='Mixtos';
 function drawCat(){
@@ -580,6 +646,7 @@ $('#items').addEventListener('click',e=>{const it=e.target.closest('.it');if(!it
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;drawCat();}});
 drawCat();
 paint();
+paintZ();
 
 
 /* ---------- mesa 3D: carrusel de platos ---------- */
