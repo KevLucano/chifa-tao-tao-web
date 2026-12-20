@@ -42,6 +42,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .btn:hover{transform:translateY(-3px)}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .b-gold{background:var(--gold);color:#7a0009;box-shadow:0 7px 0 #b07a00}
+.b-line{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.85)}.b-line:hover{background:rgba(255,255,255,.12)}
 .b-wa{background:#0f8a42;color:#fff;border:3px solid #fff;box-shadow:0 7px 0 #0b6a32}
 .eyebrow{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;letter-spacing:2px;font-size:14px;padding:8px 18px;border-radius:6px;transform:rotate(-2deg)}
 [data-r]{opacity:0;transform:translateY(60px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,1.2,.3,1)}
@@ -77,7 +78,7 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <nav>
 <div class="wrap">
 <a class="logo" href="#inicio"><img src="img/dragon.webp" alt=""><span class="cal">Chifa Tao Tao</span></a>
-<div class="links"><a href="#envivo">Videos</a><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#visitanos">Visítanos</a></div>
+<div class="links"><a href="#nosotros">Nosotros</a><a href="#envivo">Videos</a><a href="#favoritos">Favoritos</a><a href="#carta">Carta</a><a href="#visitanos">Visítanos</a></div>
 <a class="btn b-gold" id="navpide" href="#carta">¡Pide ya!<span class="navc" id="navc">0</span></a>
 </div>
 </nav>
@@ -115,10 +116,10 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <canvas id="lanterns" aria-hidden="true"></canvas>
 <div class="wrap hero">
 <div>
-<span class="eyebrow">★ El sabor de oriente en San Gabriel ★</span>
+<span class="eyebrow">★ Bienvenidos · San Gabriel ★</span>
 <h1 class="cal gold" data-split id="htitle">Chifa<br>Tao Tao</h1>
-<p class="sub" data-r>Planchas, mixtos y camarones <b>recién salidos del wok</b>, todos los días.</p>
-<div class="ctas" data-r><a class="btn b-wa" href="https://wa.me/593990399059">Pedir por WhatsApp</a><a class="btn b-gold" href="#carta">Ver la carta</a></div>
+<p class="sub" data-r>El sabor de oriente que San Gabriel ya conoce: planchas, mixtos y camarones <b>recién salidos del wok</b>, todos los días.</p>
+<div class="ctas" data-r><a class="btn b-gold" href="#carta">Ver la carta</a><a class="btn b-line" href="#nosotros">Conócenos</a></div>
 <div class="quick" data-r><span><b>$4.50</b>mixtos</span><span><b>$6.50</b>camarones</span><span><b>$15</b>plancha de mariscos</span></div>
 </div>
 <div class="stage" id="stage">
@@ -140,6 +141,59 @@ nav .btn{min-height:46px;padding:10px 22px;font-size:15px;animation:pulse 2s inf
 <span>MIXTOS DESDE $4.50</span><span>✦</span><span>PLANCHA DE MARISCOS $15</span><span>✦</span><span>MIXTO DE CAMARÓN $6.50</span><span>✦</span><span>CAMARÓN APANADO $6.50</span><span>✦</span><span>CHURRASCO JUGOSO $6</span><span>✦</span>
 <span aria-hidden="true">MIXTOS DESDE $4.50</span><span aria-hidden="true">✦</span><span aria-hidden="true">PLANCHA DE MARISCOS $15</span><span aria-hidden="true">✦</span><span aria-hidden="true">MIXTO DE CAMARÓN $6.50</span><span aria-hidden="true">✦</span><span aria-hidden="true">CAMARÓN APANADO $6.50</span><span aria-hidden="true">✦</span><span aria-hidden="true">CHURRASCO JUGOSO $6</span><span aria-hidden="true">✦</span>
 </div></div>
+
+<style>
+#nosotros{position:relative;background:linear-gradient(180deg,#2b0003,var(--ink));padding:120px 0 110px;overflow:hidden}
+#nosotros .grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px;align-items:center}
+#nosotros .kick{margin:0 0 6px;font-weight:800;letter-spacing:4px;color:var(--gold);font-size:14px}
+#nosotros h2{font-size:clamp(50px,6.5vw,88px);line-height:1;margin-bottom:24px}
+#nosotros p.t{font-size:18px;color:#f6dcc8;margin:0 0 16px;max-width:600px}
+#nosotros p.t b{color:var(--gold)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 34px}
+.pills span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:2px solid rgba(255,210,63,.55);font-weight:700;font-size:15px;background:rgba(208,0,18,.25)}
+.pills svg{flex:none}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stats div{background:linear-gradient(160deg,#d00012,#7d0008);border:3px solid var(--gold);border-radius:20px;padding:16px 10px;text-align:center;box-shadow:0 10px 0 #4a0005}
+.stats strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,4vw,52px);line-height:1;color:var(--gold)}
+.stats span{font-size:13px;font-weight:700;color:#ffe9e0}
+.plates{position:relative;min-height:520px;perspective:1100px}
+.plates .ring2{position:absolute;left:50%;top:50%;width:min(92%,460px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px dashed rgba(255,210,63,.5);animation:spin 40s linear infinite}
+.plates .glow{position:absolute;left:50%;top:50%;width:min(80%,420px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,120,0,.45),transparent 65%)}
+.plates img{position:absolute;filter:drop-shadow(0 30px 25px rgba(0,0,0,.6));animation:floaty 5s ease-in-out infinite}
+.plates .p1{width:62%;left:2%;top:6%;rotate:-8deg}
+.plates .p2{width:58%;right:0;bottom:4%;rotate:10deg;animation-delay:1.5s}
+.plates .seal{position:absolute;right:6%;top:4%;width:120px;height:120px;border-radius:50%;background:var(--gold);color:#7a0009;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:13px;line-height:1.1;box-shadow:0 8px 0 #b07a00;rotate:12deg}
+.plates .seal b{font-family:Anton,sans-serif;font-weight:400;font-size:30px}
+@media(max-width:900px){#nosotros .grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.plates{min-height:380px}}
+</style>
+<section id="nosotros">
+<div class="wrap grid2">
+<div>
+<p class="kick">QUIÉNES SOMOS</p>
+<h2 class="cal gold" data-split>Sabor de oriente, hecho en San Gabriel</h2>
+<p class="t" data-r>Somos <b>Chifa Tao Tao</b>, el chifa de la Av. Atahualpa y Julio Andrade. Cada plato sale del wok <b>al momento y a fuego alto</b>: chaulafán graneado, tallarines salteados, planchas que llegan chisporroteando a la mesa y mariscos para compartir.</p>
+<p class="t" data-r>Te atendemos todos los días, para comer en el local o para llevar. Y ahora puedes armar tu pedido aquí mismo y enviarlo por WhatsApp en un minuto.</p>
+<div class="pills" data-r>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.4" aria-hidden="true"><path d="M12 2c2 4-2 5 0 9 1-2 4-2 4 2a4 4 0 0 1-8 0c0-3 2-5 4-11z"/></svg>Al wok, al momento</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.4" aria-hidden="true"><path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v3"/></svg>Para comer aquí o llevar</span>
+<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.4" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg>Pedido fácil por WhatsApp</span>
+</div>
+<div class="stats">
+<div data-r><strong data-n="104">104</strong><span>platos en la carta</span></div>
+<div data-r><strong data-n="14">14</strong><span>categorías</span></div>
+<div data-r><strong data-n="7">7</strong><span>días a la semana</span></div>
+<div data-r><strong data-n="12">12</strong><span>horas, de 11:00 a 23:00</span></div>
+</div>
+</div>
+<div class="plates" aria-hidden="true">
+<div class="glow"></div><div class="ring2"></div>
+<img class="p1" src="img/super100.webp" alt="">
+<img class="p2" src="img/marinero.webp" alt="">
+<div class="seal"><b style="font-size:26px">Recién</b>salido del wok</div>
+</div>
+</div>
+</section>
+
 
 
 
@@ -327,20 +381,7 @@ body.cart-on .wa{bottom:96px}
 </div>
 </section>
 
-<style>
-#datos{background:var(--ink);padding:80px 0;border-top:6px solid var(--gold)}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;text-align:center}
-.dgrid strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(56px,6vw,80px);line-height:1;color:var(--gold)}
-.dgrid span{color:var(--soft);font-weight:600}
-</style>
-<section id="datos" aria-label="En cifras">
-<div class="wrap dgrid">
-<div data-r><strong data-n="7">7</strong><span>sabores del mar en una sola plancha</span></div>
-<div data-r><strong data-n="12">12</strong><span>horas abiertos, de 11:00 a 23:00</span></div>
-<div data-r><strong data-n="7">7</strong><span>días a la semana, de lunes a domingo</span></div>
-<div data-r><strong>$<b data-n="4.5" style="font-weight:400">4.50</b></strong><span>el mixto, para que nadie se quede con las ganas</span></div>
-</div>
-</section>
+
 
 <style>
 #visitanos{padding:110px 0;border-top:6px solid var(--gold);background:linear-gradient(180deg,var(--ink),#2b0003)}
@@ -426,7 +467,6 @@ footer{background:#b5000f;border-top:6px solid var(--ink);padding:50px 0 0;text-
 </footer>
 </div>
 </div>
-<a class="wa" href="https://wa.me/593990399059" aria-label="Pedir por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg></a>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
