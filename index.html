@@ -270,7 +270,7 @@ body.cart-on .wa{bottom:96px}
 .pn .modo input{accent-color:var(--gold)}
 .pn textarea{width:100%;min-height:56px;border-radius:12px;border:2px solid rgba(255,210,63,.4);background:rgba(0,0,0,.3);color:#fff;font:16px Poppins,sans-serif;padding:10px}
 .pn .tt{display:flex;justify-content:space-between;align-items:baseline}
-.pn .tt b{font-family:Anton,sans-serif;font-weight:400;font-size:40px;color:var(--gold)}
+.pn .tt[hidden]{display:none}.pn .tt b{font-family:Anton,sans-serif;font-weight:400;font-size:40px;color:var(--gold)}
 .pn .note{font-size:12px;color:var(--soft);margin:0}
 .navc{display:none;min-width:24px;height:24px;border-radius:999px;background:#0f8a42;color:#fff;font-size:13px;align-items:center;justify-content:center;margin-left:4px}
 .navc.on{display:inline-flex}
@@ -407,6 +407,7 @@ footer{background:#b5000f;border-top:6px solid var(--ink);padding:50px 0 0;text-
 <div class="modo" role="radiogroup" aria-label="Cómo lo quieres"><label><input type="radio" name="modo" id="m1" value="Para llevar" checked>Para llevar</label><label><input type="radio" name="modo" id="m2" value="Para comer en el local">Comer aquí</label></div>
 <label for="notas" class="note" style="font-size:14px;font-weight:700;color:#fff">Nota general del pedido (opcional)</label>
 <textarea id="notas" placeholder="Ej.: paso a las 19:30, somos 4"></textarea>
+<div class="tt" id="dtar" style="font-size:14px;color:var(--soft)"><span>Tarrinas para llevar ($0.25 c/u)</span><span id="dtarv"></span></div>
 <div class="tt"><span>Total</span><b id="dtt">$0.00</b></div>
 <p class="note" id="dnote" hidden>Los platos con precio "Consultar" se confirman por WhatsApp.</p>
 <a class="btn b-wa" id="send" href="https://wa.me/593990399059">Enviar pedido por WhatsApp</a>
@@ -457,6 +458,8 @@ $('#favs').innerHTML=FAVS.map(f=>`<a class="card" data-r href="#carta" data-add=
 /* ---------- pedido ---------- */
 const FIND=n=>{for(const c in MENU){const r=MENU[c][1].find(x=>x[0]===n);if(r)return r}};
 const money=x=>'$'+x.toFixed(2);
+const TARRINA=0.25;
+const llevar=()=>((document.querySelector('input[name=modo]:checked')||{}).value||'Para llevar')==='Para llevar';
 let cart=[];try{cart=JSON.parse(localStorage.getItem('taotao-cart')||'[]').filter(l=>FIND(l.n))}catch(e){}
 const priceOf=l=>{const r=FIND(l.n),v=l.h?r[3]:r[2];return v&&v[0]==='$'?parseFloat(v.slice(1)):null};
 const qtyOf=n=>cart.filter(l=>l.n===n).reduce((a,l)=>a+l.q,0);
@@ -464,7 +467,8 @@ const keyOf=l=>l.n+(l.h?'|h':'');
 function add(n,h,d=1){let l=cart.find(x=>x.n===n&&!!x.h===!!h);if(!l){if(d<0)return;l={n,h:!!h,q:0};cart.push(l)}l.q+=d;cart=cart.filter(x=>x.q>0);save()}
 function save(){try{localStorage.setItem('taotao-cart',JSON.stringify(cart))}catch(e){}paint()}
 function paint(){
- const n=cart.reduce((a,l)=>a+l.q,0),tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0),ask=cart.some(l=>priceOf(l)===null);
+ const n=cart.reduce((a,l)=>a+l.q,0),tar=llevar()?n*TARRINA:0,tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0)+tar,ask=cart.some(l=>priceOf(l)===null);
+ $('#dtar').hidden=!tar;$('#dtarv').textContent=`${n} × ${money(TARRINA)} = ${money(tar)}`;
  $('#cbn').textContent=n+(n===1?' plato':' platos');$('#cbt').textContent=money(tot)+(ask?'+':'');
  const bar=$('#cartbar');const was=bar.classList.contains('on');bar.classList.toggle('on',n>0);document.body.classList.toggle('cart-on',n>0);
  if(n&&was){$('#cbt').classList.remove('bump');void $('#cbt').offsetWidth;$('#cbt').classList.add('bump')}
@@ -475,10 +479,10 @@ function paint(){
  paintMsg();
 }
 function paintMsg(){
- const tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0),ask=cart.some(l=>priceOf(l)===null);
+ const n=cart.reduce((a,l)=>a+l.q,0),tar=llevar()?n*TARRINA:0,tot=cart.reduce((a,l)=>a+(priceOf(l)||0)*l.q,0)+tar,ask=cart.some(l=>priceOf(l)===null);
  const modo=(document.querySelector('input[name=modo]:checked')||{}).value||'Para llevar',nt=$('#notas').value.trim();
  const lines=cart.map(l=>{const p=priceOf(l);return `• ${l.q} × ${l.h?'½ ':''}${l.n}`+(p===null?' (precio a consultar)':` — ${money(p*l.q)}`)+(l.d&&l.d.trim()?`\n   ↳ ${l.d.trim()}`:'')});
- $('#send').href=wa(`Hola Chifa Tao Tao, quiero hacer este pedido:\n${lines.join('\n')}\n\nTotal: ${money(tot)}${ask?' + platos a consultar':''}\n${modo}`+(nt?`\nNota: ${nt}`:''));
+ $('#send').href=wa(`Hola Chifa Tao Tao, quiero hacer este pedido:\n${lines.join('\n')}${tar?`\n• Tarrinas para llevar: ${n} × ${money(TARRINA)} — ${money(tar)}`:''}\n\nTotal: ${money(tot)}${ask?' + platos a consultar':''}\n${modo}`+(nt?`\nNota: ${nt}`:''));
 }
 const dr=$('#drawer');
 const openD=()=>{try{lenis&&lenis.stop()}catch(e){};dr.classList.add('on');dr.setAttribute('aria-hidden','false');dr.querySelector('.x').focus()};
